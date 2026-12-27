@@ -15,7 +15,8 @@ type Site struct {
 
 // ListSites returns every site visible to the configured controller account.
 func (c *Client) ListSites(ctx context.Context) ([]Site, error) {
-	return listAllPages[Site](ctx, c, c.classicPath("sites"))
+	// Controller 6.4 answers -1600 on the plain "sites" list.
+	return listAllPages[Site](ctx, c, c.classicPath("sites/basic"))
 }
 
 // ResolveSite resolves a site name or ID to its ID. An exact ID match wins;

@@ -105,7 +105,7 @@ func (m *mockServer) route(w http.ResponseWriter, r *http.Request) {
 		token := fmt.Sprintf("token-%d", m.loginCount)
 		m.mu.Unlock()
 		writeEnvelope(w, 0, "", map[string]any{"token": token})
-	case r.URL.Path == fmt.Sprintf("/%s/api/v2/sites", testOmadacID):
+	case r.URL.Path == fmt.Sprintf("/%s/api/v2/sites/basic", testOmadacID):
 		if !m.checkAuth(w, r) {
 			return
 		}
