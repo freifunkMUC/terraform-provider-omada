@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+BUG FIXES:
+
+* Resolve sites with `sites/basic`: controller 6.4 answers the plain site list
+  with `-1600 Unsupported request path`.
+
 FEATURES:
 
 * **New Resource:** `omada_switch` — manages the name of a switch the

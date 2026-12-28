@@ -227,7 +227,7 @@ func TestOpenAPICookiesDoNotReplaceClassicSession(t *testing.T) {
 		case r.Method == http.MethodPost && r.URL.Path == "/openapi/authorize/token":
 			http.SetCookie(w, &http.Cookie{Name: "TPOMADA_SESSIONID", Value: "openapi-session", Path: "/"})
 			writeEnvelope(w, 0, "", map[string]any{"accessToken": "oauth-token", "expiresIn": 7200})
-		case r.Method == http.MethodGet && r.URL.Path == fmt.Sprintf("/%s/api/v2/sites", testOmadacID):
+		case r.Method == http.MethodGet && r.URL.Path == fmt.Sprintf("/%s/api/v2/sites/basic", testOmadacID):
 			cookie, err := r.Cookie("TPOMADA_SESSIONID")
 			if err != nil || cookie.Value != "classic-session" {
 				writeEnvelope(w, -1200, "logged out", nil)
@@ -265,7 +265,7 @@ func TestClassicLoggedOutErrorRetriesOnce(t *testing.T) {
 		case r.Method == http.MethodPost && r.URL.Path == fmt.Sprintf("/%s/api/v2/login", testOmadacID):
 			logins++
 			writeEnvelope(w, 0, "", map[string]any{"token": fmt.Sprintf("classic-%d", logins)})
-		case r.Method == http.MethodGet && r.URL.Path == fmt.Sprintf("/%s/api/v2/sites", testOmadacID):
+		case r.Method == http.MethodGet && r.URL.Path == fmt.Sprintf("/%s/api/v2/sites/basic", testOmadacID):
 			calls++
 			if calls == 1 {
 				writeEnvelope(w, -1200, "logged out", nil)
